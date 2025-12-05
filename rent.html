@@ -20,7 +20,6 @@
                         <li><a href="buy.html">Buy</a></li>
                         <li><a href="rent.html" class="active">Rent</a></li>
                         <li><a href="sold.html">Sold Prices</a></li>
-                        <li><a href="contact.html">Contact</a></li>
                     </ul>
                 </nav>
             </div>
@@ -39,29 +38,29 @@
     <section class="filter-section">
         <div class="container">
             <div class="filter-bar">
-                <input type="text" placeholder="Location or Area" class="filter-input">
-                <select class="filter-select">
-                    <option>All Property Types</option>
-                    <option>Apartments</option>
-                    <option>Villas</option>
-                    <option>Studio</option>
-                    <option>Room</option>
+                <input type="text" id="location-filter" placeholder="Location or Area" class="filter-input">
+                <select class="filter-select" id="property-type-filter">
+                    <option value="">All Property Types</option>
+                    <option value="Apartments">Apartments</option>
+                    <option value="Villas">Villas</option>
+                    <option value="Studio">Studio</option>
+                    <option value="Room">Room</option>
                 </select>
-                <select class="filter-select">
-                    <option>Min Rent (Monthly)</option>
-                    <option>₹10,000</option>
-                    <option>₹20,000</option>
-                    <option>₹30,000</option>
-                    <option>₹50,000</option>
+                <select class="filter-select" id="min-price-filter">
+                    <option value="">Min Rent (Monthly)</option>
+                    <option value="10">₹10,000</option>
+                    <option value="20">₹20,000</option>
+                    <option value="30">₹30,000</option>
+                    <option value="50">₹50,000</option>
                 </select>
-                <select class="filter-select">
-                    <option>Max Rent (Monthly)</option>
-                    <option>₹50,000</option>
-                    <option>₹75,000</option>
-                    <option>₹1,00,000</option>
-                    <option>₹2,00,000+</option>
+                <select class="filter-select" id="max-price-filter">
+                    <option value="">Max Rent (Monthly)</option>
+                    <option value="50">₹50,000</option>
+                    <option value="75">₹75,000</option>
+                    <option value="100">₹1,00,000</option>
+                    <option value="200">₹2,00,000+</option>
                 </select>
-                <button class="filter-btn">Apply Filters</button>
+                <button class="filter-btn" id="apply-filters-btn">Apply Filters</button>
             </div>
         </div>
     </section>
@@ -70,19 +69,23 @@
     <section class="properties-listing">
         <div class="container">
             <div class="listing-header">
-                <p class="results-count">Showing 18 rental properties</p>
-                <select class="sort-select">
-                    <option>Sort by: Most Recent</option>
-                    <option>Rent: Low to High</option>
-                    <option>Rent: High to Low</option>
-                    <option>Most Popular</option>
+                <p class="results-count" id="results-count">Showing 6 rental properties</p>
+                <select class="sort-select" id="sort-select">
+                    <option value="recent">Sort by: Most Recent</option>
+                    <option value="price-low">Rent: Low to High</option>
+                    <option value="price-high">Rent: High to Low</option>
+                    <option value="popular">Most Popular</option>
                 </select>
             </div>
 
-            <div class="properties-grid">
+            <div id="no-results" class="no-results" style="display: none;">
+                <p>No properties found matching your criteria. Please try different filters.</p>
+            </div>
+
+            <div class="properties-grid" id="properties-grid">
                 <!-- Property 1 -->
-                <div class="property-card">
-                    <div class="property-image">
+                <div class="property-card" data-location="Mumbai" data-property-type="Apartments" data-price="45">
+                    <div class="property-image"><button class="like-btn" onclick="toggleFavorite(this)">&hearts;</button>
                         <img src="./images/Modern_2_BHK_Apartment.png" alt="Property">
                         <div class="property-badge">Available Now</div>
                         <div class="property-price">₹45,000/month</div>
@@ -101,8 +104,8 @@
                 </div>
 
                 <!-- Property 2 -->
-                <div class="property-card">
-                    <div class="property-image">
+                <div class="property-card" data-location="Delhi" data-property-type="Apartments" data-price="25">
+                    <div class="property-image"><button class="like-btn" onclick="toggleFavorite(this)">&hearts;</button>
                         <img src="./images/Spacious_1_BHK_Flat.png" alt="Property">
                         <div class="property-badge new">New Listing</div>
                         <div class="property-price">₹25,000/month</div>
@@ -121,8 +124,8 @@
                 </div>
 
                 <!-- Property 3 -->
-                <div class="property-card">
-                    <div class="property-image">
+                <div class="property-card" data-location="Bangalore" data-property-type="Apartments" data-price="60">
+                    <div class="property-image"><button class="like-btn" onclick="toggleFavorite(this)">&hearts;</button>
                         <img src="./images/Family_3_BHK_Apartment.png" alt="Property">
                         <div class="property-price">₹60,000/month</div>
                     </div>
@@ -140,8 +143,8 @@
                 </div>
 
                 <!-- Property 4 -->
-                <div class="property-card">
-                    <div class="property-image">
+                <div class="property-card" data-location="Mumbai" data-property-type="Villas" data-price="120">
+                    <div class="property-image"><button class="like-btn" onclick="toggleFavorite(this)">&hearts;</button>
                         <img src="./images/Luxury_4_BHK_Villa.png" alt="Property">
                         <div class="property-price">₹1,20,000/month</div>
                     </div>
@@ -159,8 +162,8 @@
                 </div>
 
                 <!-- Property 5 -->
-                <div class="property-card">
-                    <div class="property-image">
+                <div class="property-card" data-location="Pune" data-property-type="Studio" data-price="18">
+                    <div class="property-image"><button class="like-btn" onclick="toggleFavorite(this)">&hearts;</button>
                         <img src="./images/Cosy_Studio_Apartment.png" alt="Property">
                         <div class="property-badge">Available Now</div>
                         <div class="property-price">₹18,000/month</div>
@@ -179,8 +182,8 @@
                 </div>
 
                 <!-- Property 6 -->
-                <div class="property-card">
-                    <div class="property-image">
+                <div class="property-card" data-location="Chennai" data-property-type="Apartments" data-price="55">
+                    <div class="property-image"><button class="like-btn" onclick="toggleFavorite(this)">&hearts;</button>
                         <img src="./images/Contemporary_2_BHK_Apartment.png" alt="Property">
                         <div class="property-price">₹55,000/month</div>
                     </div>
@@ -193,6 +196,216 @@
                             <span>📐 900 sqft</span>
                         </div>
                         <p class="property-description">Waterfront apartment with balcony and secure parking.</p>
+                        <a href="property-detail.html" class="view-btn">View Details</a>
+                    </div>
+                </div>
+
+                <!-- Property 7 -->
+                <div class="property-card" data-location="Pune" data-property-type="Apartments" data-price="35">
+                    <div class="property-image"><button class="like-btn" onclick="toggleFavorite(this)">&hearts;</button>
+                        <img src="./images/Modern_3_BHK_Apartment.png" alt="Property">
+                        <div class="property-price">₹35,000/month</div>
+                    </div>
+                    <div class="property-details">
+                        <h3>Modern 3 BHK Flat</h3>
+                        <p class="property-location">Pune, Viman Nagar</p>
+                        <div class="property-features">
+                            <span>🛏️ 3 Beds</span>
+                            <span>🛁 2 Baths</span>
+                            <span>📐 1,400 sqft</span>
+                        </div>
+                        <p class="property-description">Spacious flat near airport and shopping malls.</p>
+                        <a href="property-detail.html" class="view-btn">View Details</a>
+                    </div>
+                </div>
+
+                <!-- Property 8 -->
+                <div class="property-card" data-location="Mumbai" data-property-type="Apartments" data-price="150">
+                    <div class="property-image"><button class="like-btn" onclick="toggleFavorite(this)">&hearts;</button>
+                        <img src="./images/Seaside_Penthouse.png" alt="Property">
+                        <div class="property-badge">Luxury</div>
+                        <div class="property-price">₹1,50,000/month</div>
+                    </div>
+                    <div class="property-details">
+                        <h3>Seaside Penthouse</h3>
+                        <p class="property-location">Mumbai, Juhu</p>
+                        <div class="property-features">
+                            <span>🛏️ 4 Beds</span>
+                            <span>🛁 4 Baths</span>
+                            <span>📐 3,000 sqft</span>
+                        </div>
+                        <p class="property-description">Exclusive penthouse with private terrace and sea view.</p>
+                        <a href="property-detail.html" class="view-btn">View Details</a>
+                    </div>
+                </div>
+
+                <!-- Property 10 -->
+                <div class="property-card" data-location="Bangalore" data-property-type="Apartments" data-price="40">
+                    <div class="property-image"><button class="like-btn" onclick="toggleFavorite(this)">&hearts;</button>
+                        <img src="./images/Modern_3_BHK_Apartment.png" alt="Property">
+                        <div class="property-price">₹40,000/month</div>
+                    </div>
+                    <div class="property-details">
+                        <h3>Green Park Flat</h3>
+                        <p class="property-location">Bangalore, Koramangala</p>
+                        <div class="property-features">
+                            <span>🛏️ 2 Beds</span>
+                            <span>🛁 2 Baths</span>
+                            <span>📐 1,200 sqft</span>
+                        </div>
+                        <p class="property-description">Spacious flat with park view.</p>
+                        <a href="property-detail.html" class="view-btn">View Details</a>
+                    </div>
+                </div>
+
+                <!-- Property 11 -->
+                <div class="property-card" data-location="Mumbai" data-property-type="Studio" data-price="25">
+                    <div class="property-image"><button class="like-btn" onclick="toggleFavorite(this)">&hearts;</button>
+                        <img src="./images/Cosy_Studio_Apartment.png" alt="Property">
+                        <div class="property-price">₹25,000/month</div>
+                    </div>
+                    <div class="property-details">
+                        <h3>Urban Studio</h3>
+                        <p class="property-location">Mumbai, Goregaon</p>
+                        <div class="property-features">
+                            <span>🛏️ Studio</span>
+                            <span>🛁 1 Bath</span>
+                            <span>📐 450 sqft</span>
+                        </div>
+                        <p class="property-description">Modern studio with gym access.</p>
+                        <a href="property-detail.html" class="view-btn">View Details</a>
+                    </div>
+                </div>
+
+                <!-- Property 12 -->
+                <div class="property-card" data-location="Delhi" data-property-type="Villas" data-price="150">
+                    <div class="property-image"><button class="like-btn" onclick="toggleFavorite(this)">&hearts;</button>
+                        <img src="./images/Luxury_4_BHK_Villa.png" alt="Property">
+                        <div class="property-price">₹1,50,000/month</div>
+                    </div>
+                    <div class="property-details">
+                        <h3>Grand Villa</h3>
+                        <p class="property-location">Delhi, Jor Bagh</p>
+                        <div class="property-features">
+                            <span>🛏️ 5 Beds</span>
+                            <span>🛁 5 Baths</span>
+                            <span>📐 4,500 sqft</span>
+                        </div>
+                        <p class="property-description">Luxurious villa in a prestigious neighborhood.</p>
+                        <a href="property-detail.html" class="view-btn">View Details</a>
+                    </div>
+                </div>
+
+                <!-- Property 13 -->
+                <div class="property-card" data-location="Pune" data-property-type="Apartments" data-price="30">
+                    <div class="property-image"><button class="like-btn" onclick="toggleFavorite(this)">&hearts;</button>
+                        <img src="./images/Spacious_2_BHK_Flat.png" alt="Property">
+                        <div class="property-price">₹30,000/month</div>
+                    </div>
+                    <div class="property-details">
+                        <h3>River View Flat</h3>
+                        <p class="property-location">Pune, Kharadi</p>
+                        <div class="property-features">
+                            <span>🛏️ 2 Beds</span>
+                            <span>🛁 2 Baths</span>
+                            <span>📐 1,000 sqft</span>
+                        </div>
+                        <p class="property-description">Bright apartment overlooking the river.</p>
+                        <a href="property-detail.html" class="view-btn">View Details</a>
+                    </div>
+                </div>
+
+                <!-- Property 14 -->
+                <div class="property-card" data-location="Hyderabad" data-property-type="Apartments" data-price="45">
+                    <div class="property-image"><button class="like-btn" onclick="toggleFavorite(this)">&hearts;</button>
+                        <img src="./images/Contemporary_2_BHK_Apartment.png" alt="Property">
+                        <div class="property-price">₹45,000/month</div>
+                    </div>
+                    <div class="property-details">
+                        <h3>Tech Hub Apartment</h3>
+                        <p class="property-location">Hyderabad, Madhapur</p>
+                        <div class="property-features">
+                            <span>🛏️ 3 Beds</span>
+                            <span>🛁 2 Baths</span>
+                            <span>📐 1,500 sqft</span>
+                        </div>
+                        <p class="property-description">Walking distance to major offices.</p>
+                        <a href="property-detail.html" class="view-btn">View Details</a>
+                    </div>
+                </div>
+
+                <!-- Property 15 -->
+                <div class="property-card" data-location="Chennai" data-property-type="Villas" data-price="90">
+                    <div class="property-image"><button class="like-btn" onclick="toggleFavorite(this)">&hearts;</button>
+                        <img src="./images/Executive_4_BHK_Independent_House.png" alt="Property">
+                        <div class="property-price">₹90,000/month</div>
+                    </div>
+                    <div class="property-details">
+                        <h3>Coastal Villa</h3>
+                        <p class="property-location">Chennai, ECR</p>
+                        <div class="property-features">
+                            <span>🛏️ 4 Beds</span>
+                            <span>🛁 4 Baths</span>
+                            <span>📐 3,000 sqft</span>
+                        </div>
+                        <p class="property-description">Beautiful villa with sea breeze and garden.</p>
+                        <a href="property-detail.html" class="view-btn">View Details</a>
+                    </div>
+                </div>
+
+                <!-- Property 16 -->
+                <div class="property-card" data-location="Mumbai" data-property-type="Apartments" data-price="65">
+                    <div class="property-image"><button class="like-btn" onclick="toggleFavorite(this)">&hearts;</button>
+                        <img src="./images/Modern_2_BHK_Apartment.png" alt="Property">
+                        <div class="property-price">₹65,000/month</div>
+                    </div>
+                    <div class="property-details">
+                        <h3>Suburban Comfort</h3>
+                        <p class="property-location">Mumbai, Borivali West</p>
+                        <div class="property-features">
+                            <span>🛏️ 2 Beds</span>
+                            <span>🛁 2 Baths</span>
+                            <span>📐 800 sqft</span>
+                        </div>
+                        <p class="property-description">Well-connected apartment near national park.</p>
+                        <a href="property-detail.html" class="view-btn">View Details</a>
+                    </div>
+                </div>
+
+                <!-- Property 17 -->
+                <div class="property-card" data-location="Bangalore" data-property-type="Studio" data-price="15">
+                    <div class="property-image"><button class="like-btn" onclick="toggleFavorite(this)">&hearts;</button>
+                        <img src="./images/Cosy_Studio_Apartment.png" alt="Property">
+                        <div class="property-price">₹15,000/month</div>
+                    </div>
+                    <div class="property-details">
+                        <h3>Student Studio</h3>
+                        <p class="property-location">Bangalore, Malleshwaram</p>
+                        <div class="property-features">
+                            <span>🛏️ Studio</span>
+                            <span>🛁 1 Bath</span>
+                            <span>📐 350 sqft</span>
+                        </div>
+                        <p class="property-description">Affordable studio near universities.</p>
+                        <a href="property-detail.html" class="view-btn">View Details</a>
+                    </div>
+                </div>
+
+                <!-- Property 18 -->
+                <div class="property-card" data-location="Delhi" data-property-type="Apartments" data-price="55">
+                    <div class="property-image"><button class="like-btn" onclick="toggleFavorite(this)">&hearts;</button>
+                        <img src="./images/Spacious_2_BHK_Flat.png" alt="Property">
+                        <div class="property-price">₹55,000/month</div>
+                    </div>
+                    <div class="property-details">
+                        <h3>Metro View Flat</h3>
+                        <p class="property-location">Delhi, Lajpat Nagar</p>
+                        <div class="property-features">
+                            <span>🛏️ 3 Beds</span>
+                            <span>🛁 2 Baths</span>
+                            <span>📐 1,300 sqft</span>
+                        </div>
+                        <p class="property-description">Centrally located with easy metro access.</p>
                         <a href="property-detail.html" class="view-btn">View Details</a>
                     </div>
                 </div>
@@ -248,5 +461,6 @@
             </div>
         </div>
     </footer>
+    <script src="js/filter.js"></script>
 </body>
 </html>
